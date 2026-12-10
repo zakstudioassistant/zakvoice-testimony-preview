@@ -466,22 +466,24 @@ img.gava{object-fit:cover;border-radius:50%}
 (function () {
   var sec = document.getElementById('reviews');
   if (!sec) return;
-  var SRC = 'https://zakvoice-testimony.zakstudio.workers.dev/reviews?lang=en';
+  var SRC = 'https://zakvoice-testimony.zakstudio.workers.dev/reviews?lang=';
   var STAR = 'M12 17.3l-6.2 3.7 1.6-7L2 9.2l7.1-.6L12 2l2.9 6.6 7.1.6-5.4 4.8 1.6 7z';
   var FALLBACK = 'https://www.google.com/maps/place/Zak+Studio/@30.0864741,31.2414174,17z/data=!4m8!3m7!1s0x145841337deeac41:0xf1076b9c400246a0!8m2!3d30.0864741!4d31.2414174!9m1!1b1!16s%2Fg%2F11wv_h5h6v';
   var AV = ['#7b1fa2', '#00796b', '#c2185b', '#1565c0', '#5d4037', '#00695c', '#455a64', '#ad1457'];
+  var CACHE = {};
 
   /* Real reviews, read from the listing on 10 Dec 2026. Preview only. */
   var PREVIEW = {
     ok: true, rating: 5, count: 18, mapsUri: FALLBACK,
     reviews: [
-      { author: 'Moetaz Hegazi', authorUrl: '', photo: '', rating: 5, when: 'a year ago', url: FALLBACK,
+      { author: 'Moetaz Hegazi', authorUrl: '', photo: '', rating: 5, when: 'a year ago', whenAr: 'قبل سنة', url: FALLBACK,
         text: 'One of the most professional voices I’ve ever encountered! With a fully equipped studio and a highly skilled team, they handle all types of projects with precision and excellence. Their prices are competitive, their service is impressively fast, and the quality is top-tier. I truly appreciate their professionalism and attention to detail — highly recommended!' },
-      { author: 'Shady Crash', authorUrl: '', photo: '', rating: 5, when: 'a year ago', url: FALLBACK,
+      { author: 'Shady Crash', authorUrl: '', photo: '', rating: 5, when: 'a year ago', whenAr: 'قبل سنة', url: FALLBACK,
         text: 'I am very happy with our collaboration and achieving the task in a record time. Truly, trust in work and punctuality. I wish you success!' }
     ]
   };
 
+  function lang() { return (document.documentElement.getAttribute('lang') || 'en').toLowerCase().indexOf('ar') === 0 ? 'ar' : 'en'; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function stars(n) { var h = ''; for (var i = 0; i < 5; i++) h += '<svg viewBox="0 0 24 24" aria-hidden="true"' + (i < n ? '' : ' class="off"') + '><path d="' + STAR + '"/></svg>'; return h; }
   function initial(name) { return (String(name || '?').trim().charAt(0) || '?').toUpperCase(); }
@@ -489,14 +491,15 @@ img.gava{object-fit:cover;border-radius:50%}
   function rtl(t) { return /[\u0600-\u06FF]/.test(t); }
 
   function draw(d) {
-    var card = document.getElementById('grv-card');
+    var ar = lang() === 'ar';
     document.getElementById('grv-score').textContent = (d.rating || 0).toFixed(1);
     document.getElementById('grv-stars').innerHTML = stars(Math.round(d.rating || 0));
-    document.getElementById('grv-stars').setAttribute('aria-label', (d.rating || 0) + ' out of 5');
-    document.getElementById('grv-count').textContent = (d.count || 0) + ' reviews';
+    document.getElementById('grv-stars').setAttribute('aria-label', (d.rating || 0) + (ar ? ' من ٥' : ' out of 5'));
+    document.getElementById('grv-count').textContent = ar ? ((d.count || 0) + ' مراجعة') : ((d.count || 0) + ' reviews');
     var maps = d.mapsUri || FALLBACK;
     document.getElementById('grv-write').href = maps;
     document.getElementById('grv-all').href = maps;
+    var viewLabel = ar ? 'شوف على جوجل' : 'View on Google';
 
     var list = document.getElementById('grv-list');
     list.innerHTML = (d.reviews || []).map(function (r) {
@@ -506,30 +509,36 @@ img.gava{object-fit:cover;border-radius:50%}
       var name = r.authorUrl
         ? '<a class="gname" href="' + esc(r.authorUrl) + '" target="_blank" rel="nofollow noopener">' + esc(r.author) + '</a>'
         : '<span class="gname">' + esc(r.author) + '</span>';
-      var body = esc(r.text);
+      var when = ar && r.whenAr ? r.whenAr : (r.when || '');
       var dir = rtl(r.text) ? ' dir="rtl" lang="ar"' : '';
-      var link = r.url ? '<a class="gview" href="' + esc(r.url) + '" target="_blank" rel="nofollow noopener">View on Google</a>' : '';
+      var link = r.url ? '<a class="gview" href="' + esc(r.url) + '" target="_blank" rel="nofollow noopener">' + viewLabel + '</a>' : '';
       return '<article class="grev">' + av +
         '<div class="grev-body"><div class="grev-top">' + name +
-        '<span class="gmeta">' + esc(r.when) + '</span></div>' +
-        '<span class="gstars sm" role="img" aria-label="' + (r.rating || 0) + ' out of 5">' + stars(r.rating || 0) + '</span>' +
-        '<p class="gtext"' + dir + '>' + body + '</p>' + link + '</div></article>';
+        '<span class="gmeta">' + esc(when) + '</span></div>' +
+        '<span class="gstars sm" role="img" aria-label="' + (r.rating || 0) + '">' + stars(r.rating || 0) + '</span>' +
+        '<p class="gtext"' + dir + '>' + esc(r.text) + '</p>' + link + '</div></article>';
     }).join('');
-    card.hidden = false;
+    document.getElementById('grv-card').hidden = false;
+  }
+
+  function load() {
+    var lg = lang();
+    if (CACHE[lg]) { draw(CACHE[lg]); return; }
+    if (sec.getAttribute('data-preview') === '1') { CACHE[lg] = PREVIEW; draw(PREVIEW); return; }
+    fetch(SRC + lg, { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (d && d.ok && (d.reviews || []).length) { CACHE[lg] = d; draw(d); } })
+      .catch(function () {});
   }
 
   var preview = sec.getAttribute('data-preview') === '1';
-  if (preview) {
-    draw(PREVIEW);
-  } else {
-    var note = document.getElementById('grv-note'), noteAr = document.getElementById('grv-note-ar');
-    if (note) note.hidden = true;
-    if (noteAr) noteAr.hidden = true;
-    fetch(SRC, { cache: 'no-store' })
-      .then(function (r) { return r.json(); })
-      .then(function (d) { if (d && d.ok && (d.reviews || []).length) draw(d); })
-      .catch(function () {});
+  if (!preview) {
+    var n1 = document.getElementById('grv-note'), n2 = document.getElementById('grv-note-ar');
+    if (n1) n1.hidden = true;
+    if (n2) n2.hidden = true;
   }
+  load();
+  new MutationObserver(function () { load(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang', 'class'] });
 })();
 </script>
 <section class="shop-band">
