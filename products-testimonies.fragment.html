@@ -1,0 +1,435 @@
+<!-- ===== Testimonies: paste before <section class="shop-band"> on /products/ ===== -->
+<style>
+/* ---------- Testimonies / شهادات ---------- */
+.tst{margin-top:clamp(56px,9vw,104px);border-top:2px solid var(--ink);padding-top:clamp(22px,3.4vw,38px);position:relative;z-index:6}
+.tst-head{font-size:clamp(2.5rem,7.6vw,5.8rem);margin:0}
+.tst-head span[lang="ar"]{font-family:var(--ar-display);font-size:1.05em;line-height:1.25;letter-spacing:0}
+.tst-lead{max-width:46em;margin:14px 0 0;font-size:1.08rem;line-height:1.65}
+.tst-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:clamp(18px,2.6vw,26px)}
+.tst-sum{font-family:var(--slab);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px;margin:0}
+.tst-sum b{font-size:1.05rem}
+.tst-stars{display:inline-flex;gap:3px;vertical-align:middle}
+.tst-stars svg{width:1.05em;height:1.05em;fill:var(--red);flex:none}
+.tst-stars svg.off{fill:none;stroke:var(--ink);stroke-width:1.6;opacity:.45}
+.tst-seg{margin-inline-start:auto}
+.tst-seg button{min-height:44px;font-size:.78rem}
+.tst-seg button[lang="ar"]{font-size:1.05rem}
+
+/* list */
+.tst-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:clamp(16px,2.4vw,26px);margin-top:clamp(20px,3vw,30px)}
+.tst-card{position:relative;border:4px solid var(--ink);background:var(--stock);padding:clamp(16px,2.4vw,24px);box-shadow:6px 6px 0 var(--ink);display:flex;flex-direction:column;gap:12px}
+.tst-card::before{content:"";position:absolute;inset:6px;border:1px solid rgba(20,20,20,.16);pointer-events:none}
+.tst-quote{margin:0;font-size:1.06rem;line-height:1.6;overflow-wrap:anywhere}
+.tst-quote[lang="ar"]{font-family:var(--ar-text);font-size:1.02rem;line-height:1.95}
+.tst-who{font-family:var(--slab);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;line-height:1.5;margin:0}
+.tst-who b{font-weight:400;color:var(--ink)}
+.tst-link{color:var(--red);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.tst-link:hover{background:var(--red);color:var(--stock);text-decoration:none}
+.tst-src{font-family:var(--text);font-size:.82rem;letter-spacing:0;text-transform:none;opacity:.72;margin:2px 0 0}
+.tst-tag{position:absolute;top:-1px;inset-inline-end:-1px;background:var(--red);color:var(--stock);font-family:var(--slab);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border:3px solid var(--ink)}
+
+/* question + answer */
+.tst-q{font-family:var(--slab);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;margin:0;color:var(--blue)}
+.tst-ans{border-inline-start:6px solid var(--red);padding:2px 0 2px 12px;margin-top:2px}
+[dir="rtl"] .tst-ans{padding:2px 12px 2px 0}
+.tst-ans p{margin:4px 0 0;font-size:1rem;line-height:1.6}
+.tst-ans .tst-q{color:var(--red)}
+.tst-empty{border:4px dashed var(--ink);padding:22px;text-align:center;font-size:.98rem;opacity:.85;grid-column:1/-1}
+
+/* form */
+.tst-form{margin-top:clamp(34px,5vw,58px);border:4px solid var(--ink);background:var(--stock-deep);padding:clamp(18px,3vw,34px);box-shadow:10px 10px 0 var(--ink);position:relative;z-index:6}
+.tst-form h3{font-family:var(--gothic);text-transform:uppercase;font-size:clamp(1.9rem,4.6vw,3rem);line-height:1;margin:0 0 6px;color:var(--red)}
+.tst-form h3 span[lang="ar"]{font-family:var(--ar-display);font-size:1.1em;line-height:1.3}
+.tst-form .tst-note{max-width:52em;margin:0 0 20px;font-size:.95rem;line-height:1.65}
+.tst-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.tst-f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.tst-f.wide{grid-column:1/-1}
+.tst-f label,.tst-f legend{font-family:var(--slab);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:0}
+.tst-f label[lang="ar"],.tst-f legend[lang="ar"]{font-family:var(--ar-display);font-size:1.1rem;letter-spacing:0;text-transform:none}
+.tst-f input[type=text],.tst-f input[type=url],.tst-f select,.tst-f textarea{
+  font-family:var(--text);font-size:1rem;color:var(--ink);background:var(--stock);
+  border:3px solid var(--ink);border-radius:0;padding:11px 12px;min-height:50px;width:100%
+}
+.tst-f textarea{min-height:120px;resize:vertical;line-height:1.55}
+.tst-f input:focus-visible,.tst-f select:focus-visible,.tst-f textarea:focus-visible,.tst-rate:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.tst-f .tst-hint{font-size:.82rem;line-height:1.5;opacity:.78;margin:0}
+.tst-rate{display:flex;gap:6px;border:0;padding:0;margin:0}
+.tst-rate button{background:transparent;border:3px solid var(--ink);width:48px;height:44px;display:grid;place-items:center;cursor:pointer;padding:0}
+.tst-rate button svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.7}
+.tst-rate button[aria-checked="true"]{background:var(--ink)}
+.tst-rate button[aria-checked="true"] svg{fill:var(--red);stroke:var(--red)}
+.tst-consent{display:flex;gap:10px;align-items:flex-start;margin-top:4px}
+.tst-consent input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:var(--red)}
+.tst-consent label{font-family:var(--text);font-size:.88rem;letter-spacing:0;text-transform:none;line-height:1.5}
+.tst-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:18px}
+.tst-btn{font-family:var(--slab);font-size:.86rem;letter-spacing:.1em;text-transform:uppercase;background:var(--ink);color:var(--stock);border:3px solid var(--ink);padding:0 22px;min-height:52px;cursor:pointer;box-shadow:5px 5px 0 var(--red);transition:transform 140ms var(--ease-out)}
+.tst-btn[lang="ar"]{font-family:var(--ar-display);font-size:1.15rem;letter-spacing:0;text-transform:none}
+.tst-btn:active{transform:scale(.97)}
+.tst-btn[disabled]{opacity:.5;cursor:not-allowed;box-shadow:none}
+.tst-status{font-size:.92rem;line-height:1.5;margin:0;max-width:34em}
+.tst-status.ok{color:var(--blue);font-weight:700}
+.tst-status.bad{color:var(--red);font-weight:700}
+.tst-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.tst-promise{display:flex;gap:10px;align-items:flex-start;margin-top:clamp(22px,3vw,32px);border-top:2px solid var(--ink);padding-top:14px;font-size:.9rem;line-height:1.6;max-width:60em}
+.tst-promise svg{width:20px;height:20px;fill:var(--red);flex:none;margin-top:3px}
+.tst-banner{background:var(--ink);color:var(--stock);font-family:var(--slab);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;padding:10px 16px;text-align:center;position:relative;z-index:60}
+.tst-banner b{color:#f0c14b}
+@media (max-width:767px){
+  .tst-grid{grid-template-columns:1fr}
+  .tst-seg{margin-inline-start:0}
+  .tst-card{box-shadow:4px 4px 0 var(--ink)}
+  .tst-form{box-shadow:6px 6px 0 var(--ink)}
+}
+
+/* bilingual type settings for the form bits */
+.tst-form label span[lang="ar"],.tst-form legend span[lang="ar"]{font-family:var(--ar-display);font-size:1.12rem;line-height:1.4;letter-spacing:0}
+.tst-form .tst-note[lang="ar"],.tst-hint span[lang="ar"],.tst-consent label span[lang="ar"]{font-family:var(--ar-text);line-height:1.8}
+.tst-form .tst-note[lang="ar"]{font-size:.95rem}
+.tst-hint span[lang="ar"]{font-size:.84rem}
+.tst-btn span[lang="ar"]{font-family:var(--ar-display);font-size:1.14rem}
+.tst-lead[lang="ar"]{font-family:var(--ar-text);line-height:1.95;font-size:1rem}
+.tst-type{display:flex;flex-wrap:wrap;gap:8px}
+.tst-type input{position:absolute;opacity:0;width:1px;height:1px}
+.tst-type label{font-family:var(--slab);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;border:3px solid var(--ink);padding:0 16px;min-height:44px;display:inline-flex;align-items:center;cursor:pointer;background:var(--stock)}
+.tst-type input:checked + label{background:var(--ink);color:var(--stock)}
+.tst-type input:focus-visible + label{outline:3px solid var(--blue);outline-offset:2px}
+.tst-type label span[lang="ar"]{font-family:var(--ar-display);font-size:1.08rem;letter-spacing:0;text-transform:none}
+
+</style>
+<section class="tst" id="testimonies" aria-labelledby="tst-h">
+<h2 class="sec-head red tst-head" id="tst-h"><span data-l="en">Testimonies</span><span data-l="ar" lang="ar" dir="rtl">شهادات</span></h2>
+<p class="tst-lead" data-l="en">Words from people who use the software, in their own accounts. Each one links to where its author wrote it, so you can check it yourself. Nothing appears here until Khaled has read it and approved it.</p>
+<p class="tst-lead" data-l="ar" lang="ar" dir="rtl">كلام من ناس بتستخدم البرامج، على حساباتهم هم. وكل شهادة جنبها لينك المكتوب على حساب صاحبه، تقدر تتأكد بنفسك. ومفيش حاجة بتظهر هنا غير بعد ما خالد يقراها ويوافق عليها.</p>
+
+<div class="tst-bar">
+<p class="tst-sum" id="tst-sum" hidden></p>
+<div class="seg tst-seg" role="group" aria-label="Show" id="tst-seg">
+<button type="button" data-tst-filter="all" aria-pressed="true"><span data-l="en">All</span><span data-l="ar" lang="ar" dir="rtl">الكل</span></button>
+<button type="button" data-tst-filter="testimony" aria-pressed="false"><span data-l="en">Testimonies</span><span data-l="ar" lang="ar" dir="rtl">شهادات</span></button>
+<button type="button" data-tst-filter="question" aria-pressed="false"><span data-l="en">Questions</span><span data-l="ar" lang="ar" dir="rtl">أسئلة</span></button>
+</div>
+</div>
+
+<div class="tst-list" id="tst-list" aria-live="polite"></div>
+
+<form class="tst-form" id="tst-form" novalidate>
+<h3><span data-l="en">Add your words</span><span data-l="ar" lang="ar" dir="rtl">اكتب كلامك</span></h3>
+<p class="tst-note" data-l="en">Post your words on your own account first (a story, a post, a comment, whatever you like), then paste the link to it here. That link is what makes your words checkable, and it is the only proof this page accepts.</p>
+<p class="tst-note" data-l="ar" lang="ar" dir="rtl">انشر كلامك على حسابك انت الأول (ستوري أو بوست أو كومنت، زي ما تحب)، وبعدين الصق لينك المنشور هنا. اللينك ده هو اللي بيخلي كلامك قابل للتأكيد، وهو الدليل الوحيد اللي الصفحة دي بتقبله.</p>
+
+<div class="tst-f wide">
+<fieldset class="tst-f" style="border:0;padding:0;margin:0">
+<legend><span data-l="en">What are you sending?</span><span data-l="ar" lang="ar" dir="rtl">بتبعت إيه؟</span></legend>
+<div class="tst-type" id="tst-type">
+<input type="radio" name="type" id="tst-t-testimony" value="testimony" checked><label for="tst-t-testimony"><span data-l="en">My experience</span><span data-l="ar" lang="ar" dir="rtl">تجربتي</span></label>
+<input type="radio" name="type" id="tst-t-question" value="question"><label for="tst-t-question"><span data-l="en">A question</span><span data-l="ar" lang="ar" dir="rtl">سؤال</span></label>
+</div>
+</fieldset>
+</div>
+
+<div class="tst-grid">
+<div class="tst-f">
+<label for="tst-name"><span data-l="en">Your name, as it is on that account</span><span data-l="ar" lang="ar" dir="rtl">اسمك زي ما هو على الحساب</span></label>
+<input type="text" id="tst-name" name="name" maxlength="60" autocomplete="name" required>
+</div>
+<div class="tst-f">
+<label for="tst-platform"><span data-l="en">Where you posted it</span><span data-l="ar" lang="ar" dir="rtl">نشرت فين</span></label>
+<select id="tst-platform" name="platform">
+<option value="instagram">Instagram</option>
+<option value="x">X</option>
+<option value="linkedin">LinkedIn</option>
+<option value="facebook">Facebook</option>
+<option value="tiktok">TikTok</option>
+<option value="youtube">YouTube</option>
+<option value="threads">Threads</option>
+<option value="other">Other</option>
+</select>
+</div>
+<div class="tst-f wide">
+<label for="tst-link"><span data-l="en">Link to your post or profile</span><span data-l="ar" lang="ar" dir="rtl">لينك المنشور أو البروفايل</span></label>
+<input type="url" id="tst-link" name="link" maxlength="300" inputmode="url" placeholder="https://" required>
+<p class="tst-hint" data-l="en">A public link on one of the accounts above. Private profiles cannot be checked, so they are not published.</p>
+<p class="tst-hint" data-l="ar" lang="ar" dir="rtl">لينك عام على واحد من الحسابات اللي فوق. الحسابات المقفولة مش بتتقدر تتأكد، فمش بتتنشر.</p>
+</div>
+<div class="tst-f" id="tst-rate-f">
+<span id="tst-rate-label"><span data-l="en">Your rating</span><span data-l="ar" lang="ar" dir="rtl">تقييمك</span></span>
+<div class="tst-rate" role="radiogroup" aria-labelledby="tst-rate-label" id="tst-rate">
+<button type="button" role="radio" aria-checked="false" data-r="1" aria-label="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.7 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg></button>
+<button type="button" role="radio" aria-checked="false" data-r="2" aria-label="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.7 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg></button>
+<button type="button" role="radio" aria-checked="false" data-r="3" aria-label="3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.7 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg></button>
+<button type="button" role="radio" aria-checked="false" data-r="4" aria-label="4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.7 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg></button>
+<button type="button" role="radio" aria-checked="false" data-r="5" aria-label="5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.7 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg></button>
+</div>
+<input type="hidden" name="rating" id="tst-rating" value="">
+<p class="tst-hint" id="tst-rate-hint" data-l="en">Not needed for a question.</p>
+<p class="tst-hint" id="tst-rate-hint-ar" data-l="ar" lang="ar" dir="rtl">مش مطلوب في السؤال.</p>
+</div>
+<div class="tst-f">
+<label for="tst-text"><span data-l="en">Your words, in Arabic or English</span><span data-l="ar" lang="ar" dir="rtl">كلامك، بالعربي أو الإنجليزي</span></label>
+<textarea id="tst-text" name="text" maxlength="700" required></textarea>
+<p class="tst-hint"><span data-l="en">Up to 700 characters.</span><span data-l="ar" lang="ar" dir="rtl">٧٠٠ حرف كحد أقصى.</span></p>
+</div>
+</div>
+
+<div class="tst-consent">
+<input type="checkbox" id="tst-consent" name="consent" required>
+<label for="tst-consent"><span data-l="en">I wrote this, it is my own account, and I agree to my name, rating, words and that link being shown publicly on zakvoice.com.</span><span data-l="ar" lang="ar" dir="rtl">الكلام ده كاتبه أنا على حسابي، وموافق إن اسمي وتقييمي وكلامي واللينك ده يتنشروا على zakvoice.com.</span></label>
+</div>
+
+<div class="tst-hp" aria-hidden="true"><label for="tst-website">Website</label><input type="text" id="tst-website" name="website" tabindex="-1" autocomplete="off"></div>
+<input type="hidden" name="t0" id="tst-t0" value="">
+
+<div class="tst-actions">
+<button type="submit" class="tst-btn" id="tst-send"><span data-l="en">Send for review</span><span data-l="ar" lang="ar" dir="rtl">ابعت للمراجعة</span></button>
+<p class="tst-status" id="tst-status" role="status" aria-live="polite"></p>
+</div>
+</form>
+
+<p class="tst-promise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.9 7.2 7.6.5-5.9 4.9 1.9 7.4L12 17.4l-6.5 4.1 1.9-7.4L1.5 9.2l7.6-.5z"/></svg><span data-l="en">Every item is read by a person before it appears. Nothing on this page is published automatically, and nothing is edited or written for you: if your words need a change, you will be asked.</span><span data-l="ar" lang="ar" dir="rtl">كل حاجة بتتقرا قبل ما تظهر. مفيش حاجة بتتنشر لوحدها، ومفيش حد بيعدّل كلامك أو بيكتب بدالك: لو محتاج تعديل، حد هيسألك.</span></p>
+</section>
+
+<script>
+/* Testimonies: render approved items, submit for review. No user data reaches innerHTML. */
+(function () {
+  var API = window.TST_API || 'https://zakvoice-testimony.zakstudio.workers.dev';
+  var PLATFORM = { instagram: 'Instagram', x: 'X', linkedin: 'LinkedIn', facebook: 'Facebook', tiktok: 'TikTok', youtube: 'YouTube', threads: 'Threads', other: 'the web' };
+  var HOSTS = ['instagram.com', 'x.com', 'twitter.com', 'linkedin.com', 'facebook.com', 'fb.com', 'tiktok.com', 'youtube.com', 'youtu.be', 'threads.net', 'threads.com'];
+  var list = document.getElementById('tst-list');
+  var sum = document.getElementById('tst-sum');
+  var seg = document.getElementById('tst-seg');
+  if (!list) return;
+  var items = [], filter = 'all';
+
+  function isAr() { return document.documentElement.getAttribute('data-lang') === 'ar'; }
+  function t(en, ar) { return isAr() ? ar : en; }
+  function el(tag, cls) { var n = document.createElement(tag); if (cls) n.className = cls; return n; }
+
+  function starRow(n, cls) {
+    var box = el('span', cls || 'tst-stars');
+    box.setAttribute('role', 'img');
+    box.setAttribute('aria-label', n + ' / 5');
+    for (var i = 1; i <= 5; i++) {
+      var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      s.setAttribute('viewBox', '0 0 24 24');
+      s.setAttribute('aria-hidden', 'true');
+      if (i > n) s.setAttribute('class', 'off');
+      var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p.setAttribute('d', 'M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.7 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z');
+      s.appendChild(p); box.appendChild(s);
+    }
+    return box;
+  }
+
+  function safeLink(raw) {
+    try {
+      var u = new URL(raw);
+      if (u.protocol !== 'https:' && u.protocol !== 'http:') return null;
+      var h = u.hostname.replace(/^www\./, '');
+      if (u.protocol !== 'https:') return null;
+      for (var i = 0; i < HOSTS.length; i++) if (h === HOSTS[i] || h.endsWith('.' + HOSTS[i])) return u;
+    } catch (e) {}
+    return null;
+  }
+
+  function who(it) {
+    var p = el('p', 'tst-who');
+    var b = el('b'); b.textContent = it.name; p.appendChild(b);
+    p.appendChild(document.createTextNode(' · '));
+    var u = safeLink(it.link);
+    if (u) {
+      var a = el('a', 'tst-link');
+      a.href = u.href; a.target = '_blank';
+      a.rel = 'nofollow noopener ugc noreferrer';
+      a.textContent = t('their post on ' + (PLATFORM[it.platform] || 'the web'), 'المنشور على ' + (PLATFORM[it.platform] || 'الويب')) + ' ↗';
+      p.appendChild(a);
+    } else {
+      var s = el('span'); s.textContent = PLATFORM[it.platform] || ''; p.appendChild(s);
+    }
+    return p;
+  }
+
+  function card(it) {
+    var art = el('article', 'tst-card');
+    if (it.preview) {
+      var tag = el('span', 'tst-tag');
+      tag.textContent = t('Preview sample', 'نموذج للمعاينة');
+      art.appendChild(tag);
+    }
+    if (it.type === 'question') {
+      var q = el('p', 'tst-q'); q.textContent = t('Question', 'سؤال'); art.appendChild(q);
+      var qt = el('p', 'tst-quote');
+      qt.textContent = it.text;
+      if (it.lang === 'ar') { qt.lang = 'ar'; qt.dir = 'rtl'; }
+      art.appendChild(qt);
+      art.appendChild(who(it));
+      if (it.answer) {
+        var box = el('div', 'tst-ans');
+        var lab = el('p', 'tst-q');
+        lab.textContent = t('Answer · Khaled Zaki', 'الرد · خالد زكي');
+        var an = el('p');
+        an.textContent = it.answer;
+        if (/[\u0600-\u06FF]/.test(it.answer)) { an.lang = 'ar'; an.dir = 'rtl'; }
+        box.appendChild(lab); box.appendChild(an); art.appendChild(box);
+      } else {
+        var pend = el('p', 'tst-src');
+        pend.textContent = t('Not answered yet.', 'لسه من غير رد.');
+        art.appendChild(pend);
+      }
+    } else {
+      if (it.rating) art.appendChild(starRow(it.rating));
+      var q2 = el('p', 'tst-quote');
+      q2.textContent = it.text;
+      if (it.lang === 'ar') { q2.lang = 'ar'; q2.dir = 'rtl'; }
+      art.appendChild(q2);
+      art.appendChild(who(it));
+      if (it.approvedAt) {
+        var d = el('p', 'tst-src');
+        var dt = new Date(it.approvedAt);
+        d.textContent = t('Added ', 'اتضافت ') + (isNaN(dt) ? '' : dt.toLocaleDateString(isAr() ? 'ar-EG' : 'en-GB', { month: 'short', year: 'numeric' }));
+        art.appendChild(d);
+      }
+    }
+    return art;
+  }
+
+  function render() {
+    list.textContent = '';
+    var shown = items.filter(function (i) { return filter === 'all' || i.type === filter; });
+    if (!shown.length) {
+      var e = el('p', 'tst-empty');
+      e.textContent = items.length
+        ? t('Nothing under this tab yet.', 'مفيش حاجة تحت التبويب ده لسه.')
+        : t('Nothing published yet. The first one could be yours.', 'لسه مفيش شهادات منشورة. ممكن تكون أول واحد.');
+      list.appendChild(e);
+    } else {
+      shown.forEach(function (i) { list.appendChild(card(i)); });
+    }
+    var rated = items.filter(function (i) { return i.type !== 'question' && i.rating; });
+    if (rated.length) {
+      var avg = rated.reduce(function (a, i) { return a + Number(i.rating); }, 0) / rated.length;
+      sum.textContent = '';
+      sum.appendChild(document.createTextNode(t('Rated ', 'التقييم ') + avg.toFixed(1) + ' / 5'));
+      sum.appendChild(starRow(Math.round(avg)));
+      var c = el('span');
+      c.textContent = ' · ' + rated.length + t(' rated', ' تقييم');
+      sum.appendChild(c);
+      sum.hidden = false;
+    } else {
+      sum.hidden = true;
+    }
+  }
+
+  seg.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-tst-filter]');
+    if (!b) return;
+    filter = b.getAttribute('data-tst-filter');
+    seg.querySelectorAll('[data-tst-filter]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    render();
+  });
+
+  function load() {
+    if (window.__tstItems) { items = window.__tstItems.slice(); render(); return; }
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', API + '/approved');
+    xhr.timeout = 8000;
+    xhr.onload = function () {
+      if (xhr.status !== 200) return render();
+      try {
+        var j = JSON.parse(xhr.responseText);
+        if (j && j.items) { items = j.items; render(); }
+      } catch (e) { render(); }
+    };
+    xhr.onerror = xhr.ontimeout = function () { render(); };
+    xhr.send();
+  }
+
+  /* rating control */
+  var rate = document.getElementById('tst-rate');
+  var ratingInput = document.getElementById('tst-rating');
+  var picked = 0;
+  function paint(n) {
+    picked = n;
+    ratingInput.value = n ? String(n) : '';
+    rate.querySelectorAll('[data-r]').forEach(function (b) {
+      b.setAttribute('aria-checked', Number(b.getAttribute('data-r')) <= n && n ? 'true' : 'false');
+      b.tabIndex = Number(b.getAttribute('data-r')) === (n || 1) ? 0 : -1;
+    });
+  }
+  rate.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-r]');
+    if (b) paint(Number(b.getAttribute('data-r')));
+  });
+  rate.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { paint(Math.min(5, picked + 1)); e.preventDefault(); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { paint(Math.max(1, picked - 1)); e.preventDefault(); }
+  });
+  paint(0);
+
+  /* form */
+  var form = document.getElementById('tst-form');
+  var statusEl = document.getElementById('tst-status');
+  var sendBtn = document.getElementById('tst-send');
+  var t0 = document.getElementById('tst-t0');
+  t0.value = String(Date.now());
+  var typeRadios = form.querySelectorAll('input[name="type"]');
+  function isQuestion() { return form.querySelector('input[name="type"]:checked').value === 'question'; }
+  typeRadios.forEach(function (r) { r.addEventListener('change', function () {
+    var rl = document.getElementById('tst-rate-f');
+    rl.style.opacity = isQuestion() ? '.55' : '1';
+  }); });
+
+  function say(kind, msg) {
+    statusEl.className = 'tst-status ' + kind;
+    statusEl.textContent = msg;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (sendBtn.disabled) return;
+    var name = form.elements.name.value.trim();
+    var link = form.elements.link.value.trim();
+    var text = form.elements.text.value.trim();
+    var consent = form.elements.consent.checked;
+    if (name.length < 2) return say('bad', t('Please write your name.', 'اكتب اسمك.'));
+    if (!safeLink(link)) return say('bad', t('That link does not look like a public post on one of the listed accounts.', 'اللينك ده مش شكله منشور عام على واحد من الحسابات اللي فوق.'));
+    if (text.length < 10) return say('bad', t('Please write a little more.', 'اكتب شوية كلام أكتر.'));
+    if (!isQuestion() && !picked) return say('bad', t('Pick a rating, or send it as a question.', 'اختار تقييم، أو ابعته كسؤال.'));
+    if (!consent) return say('bad', t('Please tick the box to agree.', 'علّم على المربع للموافقة.'));
+    var payload = {
+      name: name, link: link, text: text, type: isQuestion() ? 'question' : 'testimony',
+      platform: form.elements.platform.value, rating: isQuestion() ? 0 : picked,
+      consent: true, website: form.elements.website.value, t0: Number(t0.value),
+      lang: isAr() ? 'ar' : 'en'
+    };
+    var label = sendBtn.innerHTML;
+    sendBtn.disabled = true;
+    sendBtn.textContent = t('Sending…', 'جاري الإرسال…');
+    var xhr = new XMLHttpRequest();
+    xhr.open('POST', API + '/submit');
+    xhr.setRequestHeader('Content-Type', 'application/json');
+    xhr.timeout = 20000;
+    xhr.onload = function () {
+      var ok = false, msg = '';
+      try { var j = JSON.parse(xhr.responseText); ok = xhr.status === 200 && j.ok; msg = j.message || ''; } catch (e2) {}
+      if (ok) {
+        say('ok', t('Received. It goes up only after Khaled reads it and approves it.', 'وصل. مش هيتنشر غير بعد ما خالد يقراه ويوافق عليه.'));
+        form.reset(); paint(0); t0.value = String(Date.now());
+      } else {
+        say('bad', msg || t('Could not send that. Please try again in a minute.', 'معرفتش أبعته. جرب تاني بعد دقيقة.'));
+      }
+      sendBtn.disabled = false; sendBtn.innerHTML = label;
+    };
+    xhr.onerror = xhr.ontimeout = function () {
+      say('bad', t('Could not send that. Check your connection and try again.', 'معرفتش أبعته. اتأكد من النت وجرب تاني.'));
+      sendBtn.disabled = false; sendBtn.innerHTML = label;
+    };
+    xhr.send(JSON.stringify(payload));
+  });
+
+  load();
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('[data-set]')) setTimeout(render, 0);
+  });
+})();
+
+</script>

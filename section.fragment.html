@@ -1,0 +1,91 @@
+<section class="tst" id="testimonies" aria-labelledby="tst-h">
+<h2 class="sec-head red tst-head" id="tst-h"><span data-l="en">Testimonies</span><span data-l="ar" lang="ar" dir="rtl">شهادات</span></h2>
+<p class="tst-lead" data-l="en">Words from people who use the software, in their own accounts. Each one links to where its author wrote it, so you can check it yourself. Nothing appears here until Khaled has read it and approved it.</p>
+<p class="tst-lead" data-l="ar" lang="ar" dir="rtl">كلام من ناس بتستخدم البرامج، على حساباتهم هم. وكل شهادة جنبها لينك المكتوب على حساب صاحبه، تقدر تتأكد بنفسك. ومفيش حاجة بتظهر هنا غير بعد ما خالد يقراها ويوافق عليها.</p>
+
+<div class="tst-bar">
+<p class="tst-sum" id="tst-sum" hidden></p>
+<div class="seg tst-seg" role="group" aria-label="Show" id="tst-seg">
+<button type="button" data-tst-filter="all" aria-pressed="true"><span data-l="en">All</span><span data-l="ar" lang="ar" dir="rtl">الكل</span></button>
+<button type="button" data-tst-filter="testimony" aria-pressed="false"><span data-l="en">Testimonies</span><span data-l="ar" lang="ar" dir="rtl">شهادات</span></button>
+<button type="button" data-tst-filter="question" aria-pressed="false"><span data-l="en">Questions</span><span data-l="ar" lang="ar" dir="rtl">أسئلة</span></button>
+</div>
+</div>
+
+<div class="tst-list" id="tst-list" aria-live="polite"></div>
+
+<form class="tst-form" id="tst-form" novalidate>
+<h3><span data-l="en">Add your words</span><span data-l="ar" lang="ar" dir="rtl">اكتب كلامك</span></h3>
+<p class="tst-note" data-l="en">Post your words on your own account first (a story, a post, a comment, whatever you like), then paste the link to it here. That link is what makes your words checkable, and it is the only proof this page accepts.</p>
+<p class="tst-note" data-l="ar" lang="ar" dir="rtl">انشر كلامك على حسابك انت الأول (ستوري أو بوست أو كومنت، زي ما تحب)، وبعدين الصق لينك المنشور هنا. اللينك ده هو اللي بيخلي كلامك قابل للتأكيد، وهو الدليل الوحيد اللي الصفحة دي بتقبله.</p>
+
+<div class="tst-f wide">
+<fieldset class="tst-f" style="border:0;padding:0;margin:0">
+<legend><span data-l="en">What are you sending?</span><span data-l="ar" lang="ar" dir="rtl">بتبعت إيه؟</span></legend>
+<div class="tst-type" id="tst-type">
+<input type="radio" name="type" id="tst-t-testimony" value="testimony" checked><label for="tst-t-testimony"><span data-l="en">My experience</span><span data-l="ar" lang="ar" dir="rtl">تجربتي</span></label>
+<input type="radio" name="type" id="tst-t-question" value="question"><label for="tst-t-question"><span data-l="en">A question</span><span data-l="ar" lang="ar" dir="rtl">سؤال</span></label>
+</div>
+</fieldset>
+</div>
+
+<div class="tst-grid">
+<div class="tst-f">
+<label for="tst-name"><span data-l="en">Your name, as it is on that account</span><span data-l="ar" lang="ar" dir="rtl">اسمك زي ما هو على الحساب</span></label>
+<input type="text" id="tst-name" name="name" maxlength="60" autocomplete="name" required>
+</div>
+<div class="tst-f">
+<label for="tst-platform"><span data-l="en">Where you posted it</span><span data-l="ar" lang="ar" dir="rtl">نشرت فين</span></label>
+<select id="tst-platform" name="platform">
+<option value="instagram">Instagram</option>
+<option value="x">X</option>
+<option value="linkedin">LinkedIn</option>
+<option value="facebook">Facebook</option>
+<option value="tiktok">TikTok</option>
+<option value="youtube">YouTube</option>
+<option value="threads">Threads</option>
+<option value="other">Other</option>
+</select>
+</div>
+<div class="tst-f wide">
+<label for="tst-link"><span data-l="en">Link to your post or profile</span><span data-l="ar" lang="ar" dir="rtl">لينك المنشور أو البروفايل</span></label>
+<input type="url" id="tst-link" name="link" maxlength="300" inputmode="url" placeholder="https://" required>
+<p class="tst-hint" data-l="en">A public link on one of the accounts above. Private profiles cannot be checked, so they are not published.</p>
+<p class="tst-hint" data-l="ar" lang="ar" dir="rtl">لينك عام على واحد من الحسابات اللي فوق. الحسابات المقفولة مش بتتقدر تتأكد، فمش بتتنشر.</p>
+</div>
+<div class="tst-f" id="tst-rate-f">
+<span id="tst-rate-label"><span data-l="en">Your rating</span><span data-l="ar" lang="ar" dir="rtl">تقييمك</span></span>
+<div class="tst-rate" role="radiogroup" aria-labelledby="tst-rate-label" id="tst-rate">
+<button type="button" role="radio" aria-checked="false" data-r="1" aria-label="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.7 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg></button>
+<button type="button" role="radio" aria-checked="false" data-r="2" aria-label="2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.7 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg></button>
+<button type="button" role="radio" aria-checked="false" data-r="3" aria-label="3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.7 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg></button>
+<button type="button" role="radio" aria-checked="false" data-r="4" aria-label="4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.7 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg></button>
+<button type="button" role="radio" aria-checked="false" data-r="5" aria-label="5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6.1 6.7.9-4.9 4.6 1.2 6.6L12 17.7 6.1 20.8l1.2-6.6L2.4 9.6l6.7-.9z"/></svg></button>
+</div>
+<input type="hidden" name="rating" id="tst-rating" value="">
+<p class="tst-hint" id="tst-rate-hint" data-l="en">Not needed for a question.</p>
+<p class="tst-hint" id="tst-rate-hint-ar" data-l="ar" lang="ar" dir="rtl">مش مطلوب في السؤال.</p>
+</div>
+<div class="tst-f">
+<label for="tst-text"><span data-l="en">Your words, in Arabic or English</span><span data-l="ar" lang="ar" dir="rtl">كلامك، بالعربي أو الإنجليزي</span></label>
+<textarea id="tst-text" name="text" maxlength="700" required></textarea>
+<p class="tst-hint"><span data-l="en">Up to 700 characters.</span><span data-l="ar" lang="ar" dir="rtl">٧٠٠ حرف كحد أقصى.</span></p>
+</div>
+</div>
+
+<div class="tst-consent">
+<input type="checkbox" id="tst-consent" name="consent" required>
+<label for="tst-consent"><span data-l="en">I wrote this, it is my own account, and I agree to my name, rating, words and that link being shown publicly on zakvoice.com.</span><span data-l="ar" lang="ar" dir="rtl">الكلام ده كاتبه أنا على حسابي، وموافق إن اسمي وتقييمي وكلامي واللينك ده يتنشروا على zakvoice.com.</span></label>
+</div>
+
+<div class="tst-hp" aria-hidden="true"><label for="tst-website">Website</label><input type="text" id="tst-website" name="website" tabindex="-1" autocomplete="off"></div>
+<input type="hidden" name="t0" id="tst-t0" value="">
+
+<div class="tst-actions">
+<button type="submit" class="tst-btn" id="tst-send"><span data-l="en">Send for review</span><span data-l="ar" lang="ar" dir="rtl">ابعت للمراجعة</span></button>
+<p class="tst-status" id="tst-status" role="status" aria-live="polite"></p>
+</div>
+</form>
+
+<p class="tst-promise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.9 7.2 7.6.5-5.9 4.9 1.9 7.4L12 17.4l-6.5 4.1 1.9-7.4L1.5 9.2l7.6-.5z"/></svg><span data-l="en">Every item is read by a person before it appears. Nothing on this page is published automatically, and nothing is edited or written for you: if your words need a change, you will be asked.</span><span data-l="ar" lang="ar" dir="rtl">كل حاجة بتتقرا قبل ما تظهر. مفيش حاجة بتتنشر لوحدها، ومفيش حد بيعدّل كلامك أو بيكتب بدالك: لو محتاج تعديل، حد هيسألك.</span></p>
+</section>
