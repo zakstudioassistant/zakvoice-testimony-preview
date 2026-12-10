@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="robots" content="noindex,nofollow">
-<base href="https://zakvoice.com/products/">
+<base href="https://zakstudioassistant.github.io/zakvoice-testimony-preview/">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-LZ5T4M88YC"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-LZ5T4M88YC");</script><script defer src="/track.js?v=1"></script>
@@ -10,14 +10,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Software — VST3 plugins, Live Voice and free Android apps | Zak Voice</title>
 <meta name="description" content="Two VST3 plugins, Zak VO Chain and Zak Vocal Chain, Zak Live Voice for Discord and streaming, and free offline Android apps for voice artists.">
-<link rel="canonical" href="https://zakvoice.com/products/">
+
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zak Voice">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ar_EG">
 <meta property="og:title" content="Software — VST3 plugins, Live Voice and free Android apps | Zak Voice">
 <meta property="og:description" content="Two VST3 plugins, Zak VO Chain and Zak Vocal Chain, Zak Live Voice for Discord and streaming, and free offline Android apps for voice artists.">
-<meta property="og:url" content="https://zakvoice.com/products/">
+<meta property="og:url" content="https://zakstudioassistant.github.io/zakvoice-testimony-preview/">
 <meta property="og:image" content="https://zakvoice.com/share-preview.jpg">
 <meta property="og:image:secure_url" content="https://zakvoice.com/share-preview.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -190,7 +190,7 @@ html[data-lang="ar"] .mast-links a{line-height:1.9;white-space:nowrap}
       "@type": "ListItem",
       "position": 2,
       "name": "Products",
-      "item": "https://zakvoice.com/products/"
+      "item": "https://zakstudioassistant.github.io/zakvoice-testimony-preview/"
     }
   ]
 }</script>
@@ -399,6 +399,8 @@ html[data-lang="ar"] .mast-links a{line-height:1.9;white-space:nowrap}
 [dir="rtl"] .tst-ans{padding:2px 12px 2px 0}
 .tst-ans p{margin:4px 0 0;font-size:1rem;line-height:1.6}
 .tst-ans .tst-q{color:var(--red)}
+.tst-invite{font-family:var(--slab);font-size:.86rem;letter-spacing:.08em;text-transform:uppercase;text-align:center;margin:clamp(18px,3vw,28px) 0 0}
+.tst-invite[lang]{}
 .tst-empty{border:4px dashed var(--ink);padding:22px;text-align:center;font-size:.98rem;opacity:.85;grid-column:1/-1}
 
 /* form */
@@ -568,6 +570,8 @@ html[data-lang="ar"] .mast-links a{line-height:1.9;white-space:nowrap}
   var seg = document.getElementById('tst-seg');
   if (!list) return;
   var items = [], filter = 'all';
+  var invite = el('p', 'tst-invite');
+  invite.textContent = 'No testimonies yet. If you use any of this software, yours can be the first.';
 
   function isAr() { return document.documentElement.getAttribute('data-lang') === 'ar'; }
   function t(en, ar) { return isAr() ? ar : en; }
@@ -600,6 +604,19 @@ html[data-lang="ar"] .mast-links a{line-height:1.9;white-space:nowrap}
     return null;
   }
 
+  function linkKind(u) {
+    var h = u.hostname.replace(/^www\./, ''), p = u.pathname.replace(/\/+$/, '');
+    if (h === 'youtu.be') return 'post';
+    if (h === 'x.com' || h === 'twitter.com') return /\/(status|i\/web\/status)\//.test(p) ? 'post' : 'profile';
+    if (h === 'instagram.com') return /\/(p|reel|reels|tv)\//.test(p) ? 'post' : 'profile';
+    if (h === 'facebook.com' || h === 'fb.com') return /(\/posts\/|\/permalink|\/reel\/|\/videos\/|\/photo|story\.php|\/share\/)/.test(p) ? 'post' : 'profile';
+    if (h === 'linkedin.com') return /(\/posts\/|\/feed\/update\/|\/pulse\/)/.test(p) ? 'post' : 'profile';
+    if (h === 'tiktok.com') return /\/video\//.test(p) ? 'post' : 'profile';
+    if (h === 'youtube.com') return /(\/watch|\/shorts\/)/.test(p) ? 'post' : 'profile';
+    if (h === 'threads.net' || h === 'threads.com') return /\/post\//.test(p) ? 'post' : 'profile';
+    return 'profile';
+  }
+
   function who(it) {
     var p = el('p', 'tst-who');
     var b = el('b'); b.textContent = it.name; p.appendChild(b);
@@ -609,7 +626,10 @@ html[data-lang="ar"] .mast-links a{line-height:1.9;white-space:nowrap}
       var a = el('a', 'tst-link');
       a.href = u.href; a.target = '_blank';
       a.rel = 'nofollow noopener ugc noreferrer';
-      a.textContent = t('their post on ' + (PLATFORM[it.platform] || 'the web'), 'المنشور على ' + (PLATFORM[it.platform] || 'الويب')) + ' ↗';
+      var name = PLATFORM[it.platform] || 'the web';
+      a.textContent = (linkKind(u) === 'post'
+        ? t('their post on ' + name, 'المنشور على ' + name)
+        : t('their account on ' + name, 'حسابهم على ' + name)) + ' ↗';
       p.appendChild(a);
     } else {
       var s = el('span'); s.textContent = PLATFORM[it.platform] || ''; p.appendChild(s);
@@ -662,13 +682,23 @@ html[data-lang="ar"] .mast-links a{line-height:1.9;white-space:nowrap}
   }
 
   function render() {
+    invite.textContent = t('No testimonies yet. If you use any of this software, yours can be the first.',
+      'لسه مفيش شهادات. لو بتستخدم أي برنامج من دول، كلامك ممكن يكون أول واحد.');
     list.textContent = '';
+    if (!items.length) {
+      list.hidden = true;
+      seg.hidden = true;
+      sum.hidden = true;
+      if (!invite.parentNode) list.parentNode.insertBefore(invite, list.nextSibling);
+      return;
+    }
+    if (invite.parentNode) invite.parentNode.removeChild(invite);
+    list.hidden = false;
+    seg.hidden = false;
     var shown = items.filter(function (i) { return filter === 'all' || i.type === filter; });
     if (!shown.length) {
       var e = el('p', 'tst-empty');
-      e.textContent = items.length
-        ? t('Nothing under this tab yet.', 'مفيش حاجة تحت التبويب ده لسه.')
-        : t('Nothing published yet. The first one could be yours.', 'لسه مفيش شهادات منشورة. ممكن تكون أول واحد.');
+      e.textContent = t('Nothing under this tab yet.', 'مفيش حاجة تحت التبويب ده لسه.');
       list.appendChild(e);
     } else {
       shown.forEach(function (i) { list.appendChild(card(i)); });
